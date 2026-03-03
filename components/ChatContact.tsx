@@ -69,13 +69,17 @@ export default function ChatContact() {
 
     // Initial greeting sequence
     useEffect(() => {
+        let timeoutId: NodeJS.Timeout;
         if (messages.length === 1) {
             setIsTyping(true);
-            setTimeout(() => {
+            timeoutId = setTimeout(() => {
                 setIsTyping(false);
                 addBotMessage("Great to meet you! 😊 I'm a smart assistant for this portfolio. First, what's your name?");
             }, 1400);
         }
+        return () => {
+            if (timeoutId) clearTimeout(timeoutId);
+        };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 

@@ -264,11 +264,11 @@ export function generateBotResponse(intent: Intent, userName?: string): string {
         case 'hire':
         case 'freelance':
         case 'availability':
-            return `Mohammad is **available** for select full-stack engineering roles, technical contract work, and AI product architecture.\n\nYou can reach him directly at **${personalInfo.email}** or connect on LinkedIn at **${personalInfo.social.linkedin}**.`;
+            return `For work inquiries, reach Mohammad at **${personalInfo.email}** or connect on LinkedIn at **${personalInfo.social.linkedin}**.`;
 
         case 'contact':
         case 'email':
-            return `You can contact Mohammad directly via email at **${personalInfo.email}** or via LinkedIn (**${personalInfo.social.linkedin}**). He typically responds within 24 hours.`;
+            return `You can contact Mohammad directly via email at **${personalInfo.email}** or via LinkedIn (**${personalInfo.social.linkedin}**).`;
 
         case 'github':
             return `You can explore Mohammad's open-source repositories and code at **${personalInfo.social.github}**.`;

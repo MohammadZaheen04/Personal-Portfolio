@@ -5,7 +5,6 @@ import { personalInfo } from '@/data/portfolio';
 import {
     Send, Bot, X, MessageSquare,
     Github, Linkedin, Twitter, Download,
-    ArrowUpRight, CheckCircle2,
     Copy, Check
 } from 'lucide-react';
 import { handleChatMessage } from '@/lib/chatbot';
@@ -17,7 +16,6 @@ type ChatPhase = 'collect_name' | 'smart_chat';
 const SMART_SUGGESTIONS = [
     'What is his tech stack?',
     'Show me his case studies',
-    'Is he available for hire?',
     'Tell me about Roadside Rescue',
     'How does he use AI?',
     'How do I email him?',
@@ -44,7 +42,7 @@ function nextId() { return ++msgIdCounter; }
 function ChatPanel({ onClose }: { onClose: () => void }) {
     const [messages, setMessages] = useState<ChatMessage[]>([
         { id: 1, type: 'bot', text: `Hello! 👋 I'm Mohammad's AI assistant.` },
-        { id: 2, type: 'bot', text: "I can answer questions about Mohammad's technical skills, production applications, and availability. What is your name?" },
+        { id: 2, type: 'bot', text: "I can answer questions about Mohammad's skills and projects. What is your name?" },
     ]);
     const [inputValue, setInputValue] = useState('');
     const [isTyping, setIsTyping] = useState(false);
@@ -371,17 +369,6 @@ export default function ChatContact() {
 
     return (
         <>
-            {/* ── Floating Chat FAB ── */}
-            <button
-                onClick={event => chatOpen ? closeChat() : openChat(event.currentTarget)}
-                aria-label={chatOpen ? 'Close AI chat' : 'Open AI chat assistant'}
-                aria-expanded={chatOpen}
-                aria-controls="chat-panel"
-                className="chat-trigger fixed bottom-8 right-8 z-40 w-14 h-14 rounded-full flex items-center justify-center shadow-lg"
-            >
-                {chatOpen ? <X size={20} /> : <MessageSquare size={20} />}
-            </button>
-
             <div
                 ref={panel}
                 id="chat-panel"
@@ -389,7 +376,7 @@ export default function ChatContact() {
                 role="dialog"
                 aria-hidden={!chatOpen}
                 inert={!chatOpen}
-                className="chat-panel fixed z-30 bottom-28 right-8"
+                className="chat-panel fixed z-30 bottom-8 right-8"
                 onKeyDown={event => {
                     if (event.key === 'Escape') closeChat();
                 }}
@@ -397,96 +384,32 @@ export default function ChatContact() {
                 <ChatPanel onClose={closeChat} />
             </div>
 
-            {/* ── Contact Section ── */}
             <section id="contact" className="section-py">
                 <div className="container-portfolio">
-                    {/* Header */}
-                    <div>
-                        <div className="mb-16 max-w-3xl">
-                            <h2 className="section-heading mb-6">Let&apos;s talk</h2>
-                            <p
-                                className="text-lg md:text-xl leading-relaxed"
-                                style={{ color: 'var(--muted)', maxWidth: '52ch' }}
-                            >
-                                I&apos;m open to full-time opportunities, interesting projects, and conversations about building software.
-                            </p>
-                        </div>
+                    <h2 className="section-heading mb-8">Contact</h2>
+                    <div className="flex flex-wrap items-center gap-4 mb-6">
+                        <a href={`mailto:${personalInfo.email}`} className="text-xl md:text-3xl font-semibold tracking-tight">
+                            {personalInfo.email}
+                        </a>
+                        <button onClick={copyEmail} aria-label={copied ? 'Email copied' : 'Copy email address'}
+                            className="inline-flex items-center gap-2 text-sm">
+                            {copied ? <Check size={16} /> : <Copy size={16} />}
+                            <span aria-live="polite">{copied ? 'Copied!' : 'Copy'}</span>
+                        </button>
                     </div>
-
-                    {/* Email big link + copy */}
-                    <div>
-                        <div className="mb-12 flex flex-col sm:flex-row sm:items-center gap-4">
-                            <a
-                                href={`mailto:${personalInfo.email}`}
-                                className="text-2xl md:text-3xl font-display font-semibold transition-colors duration-200 group"
-                                style={{ color: 'var(--text)', letterSpacing: '-0.02em', textDecoration: 'none' }}
-                                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent)')}
-                                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text)')}
-                            >
-                                {personalInfo.email}
+                    <div className="contact-links flex flex-wrap items-center gap-x-6 gap-y-2">
+                        {socialLinks.map(({ name, url, label, icon: Icon }) => (
+                            <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                                <Icon size={16} /> {name}
                             </a>
-                            <button
-                                onClick={copyEmail}
-                                aria-label={copied ? 'Email copied' : 'Copy email address'}
-                                className="copy-email btn btn-ghost self-start sm:self-auto"
-                            >
-                                {copied ? <Check size={16} /> : <Copy size={16} />}
-                                <span aria-live="polite">{copied ? 'Copied!' : 'Copy'}</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* Social row + CV */}
-                    <div>
-                        <div className="flex flex-wrap items-center gap-3">
-                            {socialLinks.map((link) => {
-                                const Icon = link.icon;
-                                return link.url ? (
-                                    <a
-                                        key={link.name}
-                                        href={link.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={link.label}
-                                        className="btn btn-ghost flex items-center gap-2"
-                                    >
-                                        <Icon className="w-4 h-4" />
-                                        {link.name}
-                                        <ArrowUpRight className="w-3.5 h-3.5" />
-                                    </a>
-                                ) : null;
-                            })}
-                            <a
-                                href="/resume.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn btn-primary flex items-center gap-2"
-                            >
-                                <Download className="w-4 h-4" />
-                                Download CV
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* Response badge */}
-                    <div>
-                        <div
-                            className="mt-12 flex flex-wrap items-center gap-2 text-xs font-mono"
-                            style={{ color: 'var(--muted)' }}
-                        >
-                            <CheckCircle2 className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
-                            <span>Typical email response time: &lt;24 hours</span>
-                            <span style={{ color: 'var(--border)' }}>·</span>
-                            <button
-                                aria-controls="chat-panel" aria-expanded={chatOpen}
-                                onClick={event => openChat(event.currentTarget)}
-                                className="flex items-center gap-1 transition-colors duration-200"
-                                style={{ color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer', font: 'inherit' }}
-                            >
-                                <MessageSquare className="w-3.5 h-3.5" />
-                                Or chat with my AI assistant →
-                            </button>
-                        </div>
+                        ))}
+                        <a href="/resume.pdf" download>
+                            <Download size={16} /> Résumé
+                        </a>
+                        <button aria-controls="chat-panel" aria-expanded={chatOpen}
+                            onClick={event => chatOpen ? closeChat() : openChat(event.currentTarget)}>
+                            <MessageSquare size={16} /> {chatOpen ? 'Close chat' : 'Ask my assistant'}
+                        </button>
                     </div>
                 </div>
             </section>

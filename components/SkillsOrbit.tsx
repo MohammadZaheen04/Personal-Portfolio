@@ -1,12 +1,11 @@
-import { personalInfo, skillGroups } from '@/data/portfolio';
+import { skillGroups } from '@/data/portfolio';
 
 export default function SkillsOrbit() {
     return (
         <section id="skills" className="section-py">
             <div className="container-portfolio skills-layout">
                 <div>
-                    <h2 className="section-heading">What I work with</h2>
-                    <p>{personalInfo.bio}</p>
+                    <h2 className="section-heading">Skills</h2>
                 </div>
                 <dl>
                     {skillGroups.map(group => (

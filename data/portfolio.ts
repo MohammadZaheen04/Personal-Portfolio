@@ -3,11 +3,11 @@
 export const personalInfo = {
     name: "Mohammad Zaheen",
     title: "Full-Stack Developer",
-    tagline: "I build software people can actually use.",
+    tagline: "At Edutainer, I build web apps and integrate AI into tools for creating content.",
     bio: "Full-stack developer working with React, Next.js, Node.js, PostgreSQL and AI. I like taking products from an idea to a deployed application.",
     email: "mdzaheenattari@gmail.com",
     social: {
-        github: "https://github.com/Zaheen06",
+        github: "https://github.com/MohammadZaheen04",
         linkedin: "https://linkedin.com/in/Mohammad-Zaheen",
         twitter: "https://twitter.com/Mohammad-Zaheen",
     },
@@ -17,7 +17,7 @@ export const personalInfo = {
 
 // ─── About ────────────────────────────────────────────────────────────────────
 export const about = {
-    bio: "I'm a Computer Science graduate who enjoys building web applications from the ground up. I've worked across frontend, backend, databases and AI integrations, and I've spent the last year building and shipping projects during internships and professional work. Most of my recent work has been with React, Next.js, Node.js, PostgreSQL and AI APIs.",
+    bio: "I studied computer science at SGBIT. Over the past year, I’ve built and shipped web apps during internships and at Edutainer. My work spans database design, APIs and the interfaces people use.",
     education: {
         degree: "B.E. Computer Science",
         institution: "SGBIT",
@@ -168,8 +168,9 @@ export interface Project {
     impactMetric: string;
     impactLabel: string;
     technologies: string[];
-    demoUrl: string;
-    githubUrl: string;
+    demoUrl?: string;
+    demoLabel?: string;
+    githubUrl?: string;
     imageUrl: string;
     featured: boolean; // replaces isCaseStudy
     isCaseStudy: boolean;
@@ -183,7 +184,7 @@ export const projects: Project[] = [
         id: 1,
         title: "Roadside Rescue",
         tagline: "Real-time mechanic dispatch platform",
-        description: "A geolocation-aware dispatch system connecting stranded drivers with the nearest verified mechanics and towing services.",
+        description: "Drivers can find a nearby mechanic or tow truck and follow their location on a live map.",
         problem: "Drivers experiencing breakdowns faced long delays due to manual phone dispatch and poor location coordination between drivers and mechanics.",
         solution: "Built a geolocation dispatch pipeline with real-time coordinate streaming, automated distance matching using Haversine algorithm, and live driver-to-provider status updates over WebSockets.",
         impact: "Live customer & mechanic tracking with Socket.IO",
@@ -191,7 +192,7 @@ export const projects: Project[] = [
         impactLabel: "Customer & mechanic tracking",
         technologies: ["Next.js", "Supabase Realtime", "Leaflet Maps", "Node.js", "PostgreSQL", "WebSockets"],
         demoUrl: "https://roadside-rescue.vercel.app",
-        githubUrl: "https://github.com/Zaheen06/Roadside-Rescue",
+        githubUrl: `${personalInfo.social.github}/roadside_rescue`,
         imageUrl: "/projects/roadside-rescue.png",
         featured: true,
         isCaseStudy: true,
@@ -202,7 +203,7 @@ export const projects: Project[] = [
         id: 2,
         title: "QuizNest",
         tagline: "AI-powered document-to-quiz generation",
-        description: "Generative AI assessment tool that parses academic notes and PDFs into structured, auto-evaluated practice exams.",
+        description: "Students upload notes or a PDF and get a multiple-choice practice test that grades itself.",
         problem: "Educators and self-directed students spend hours manually writing test questions from study material.",
         solution: "Built a document parsing pipeline with Gemini API and structured JSON schemas to extract key concepts and generate multiple-choice tests from raw PDF uploads.",
         impact: "AI-generated quizzes from PDFs",
@@ -210,7 +211,6 @@ export const projects: Project[] = [
         impactLabel: "Quizzes from PDFs",
         technologies: ["Next.js", "Gemini 1.5 API", "PDF.js", "Tailwind CSS", "Supabase"],
         demoUrl: "https://ai-quiz-maker-sigma.vercel.app",
-        githubUrl: "https://github.com/Zaheen06/QuizNest",
         imageUrl: "/projects/quiznest.png",
         featured: true,
         isCaseStudy: true,
@@ -221,7 +221,7 @@ export const projects: Project[] = [
         id: 3,
         title: "Expense Guru",
         tagline: "AI-powered transaction categorization",
-        description: "Personal finance tracking platform using LLM classification to auto-categorize spending and project monthly savings.",
+        description: "Expense Guru sorts transactions into spending categories and estimates how much you’ll save each month.",
         problem: "Manual expense logging suffers from high user dropout because entering and tagging receipts manually is friction-heavy.",
         solution: "Integrated Gemini 1.5 with deterministic financial rule fallbacks to categorize unstructured expense memos into standard ledger categories with zero manual tagging.",
         impact: "AI-powered transaction categorization",
@@ -229,7 +229,7 @@ export const projects: Project[] = [
         impactLabel: "Manual tagging required",
         technologies: ["Next.js", "Gemini 1.5 Pro", "PostgreSQL", "Supabase Auth", "Chart.js"],
         demoUrl: "https://ai-spend-guru.vercel.app",
-        githubUrl: "https://github.com/Zaheen06/Expense-Guru",
+        demoLabel: "Open Expenzy",
         imageUrl: "/projects/expense-guru.png",
         featured: true,
         isCaseStudy: false,
@@ -240,7 +240,7 @@ export const projects: Project[] = [
         id: 4,
         title: "ResumePilot",
         tagline: "AI-assisted resume generation",
-        description: "Resume generator with built-in ATS keyword density analysis and layout compliance checks.",
+        description: "A résumé builder that checks for missing keywords and exports a single-column PDF.",
         problem: "Qualified candidates frequently get rejected by automated applicant tracking filters due to non-parseable multi-column layouts.",
         solution: "Engineered a single-column ATS parser and structured resume builder with live keyword gap analysis and direct PDF export.",
         impact: "AI-assisted resume generation",
@@ -248,7 +248,6 @@ export const projects: Project[] = [
         impactLabel: "Single-column output",
         technologies: ["React", "ATS Parser", "Tailwind CSS", "PDF Generation", "PostgreSQL"],
         demoUrl: "https://resume-pilot-six.vercel.app",
-        githubUrl: "https://github.com/Zaheen06/ResumePilot",
         imageUrl: "/projects/resumepilot.png",
         featured: false,
         isCaseStudy: false,
@@ -258,15 +257,13 @@ export const projects: Project[] = [
         id: 5,
         title: "Infinity Group",
         tagline: "Client website redesign",
-        description: "Production web platform and content management system for an infrastructure enterprise.",
+        description: "A construction portfolio that lets the field team publish completed projects themselves.",
         problem: "The client had no digital presence for completed commercial builds, relying on static paper brochures for enterprise bids.",
         solution: "Designed and delivered a responsive digital showcase paired with a lightweight admin CMS for field teams to publish new projects directly.",
         impact: "Client website redesign",
         impactMetric: "Live",
         impactLabel: "Production client site",
         technologies: ["PHP", "Dynamic CMS", "JavaScript", "PostgreSQL", "Responsive Web"],
-        demoUrl: "https://infinitygroup.tech",
-        githubUrl: "https://github.com/Zaheen06",
         imageUrl: "/projects/infinity-group.png",
         featured: false,
         isCaseStudy: false,

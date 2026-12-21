@@ -1,122 +1,71 @@
 'use client';
 
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { Home, Zap, Briefcase, Mail } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
-const navItems = [
-    { name: 'Home', href: '#home', icon: Home },
-    { name: 'Skills', href: '#skills', icon: Zap },
-    { name: 'Projects', href: '#projects', icon: Briefcase },
-    { name: 'Contact', href: '#contact', icon: Mail },
-];
+const links = ['Projects', 'Skills', 'About', 'Contact'];
 
 export default function FloatingNav() {
-    const [activeSection, setActiveSection] = useState('home');
-    const { scrollYProgress } = useScroll();
-    const ticking = useRef(false);
+    const [open, setOpen] = useState(false);
 
-    // Smooth progress bar
-    const scaleX = useSpring(scrollYProgress, {
-        stiffness: 100,
-        damping: 30,
-        restDelta: 0.001
-    });
+    const header = useRef<HTMLElement>(null);
+    const toggle = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
-        const handleScroll = () => {
-            if (ticking.current) return;
-            ticking.current = true;
-
-            requestAnimationFrame(() => {
-                const sections = navItems.map(item => item.href.slice(1));
-                const currentSection = sections.find(section => {
-                    const element = document.getElementById(section);
-                    if (element) {
-                        const rect = element.getBoundingClientRect();
-                        return rect.top <= 200 && rect.bottom >= 200;
-                    }
-                    return false;
-                });
-
-                if (currentSection) {
-                    setActiveSection(currentSection);
-                } else {
-                    setActiveSection('home');
-                }
-                ticking.current = false;
-            });
-        };
-
-        // Delay to allow initial scroll to top and content to render
-        const timer = setTimeout(() => {
-            window.addEventListener('scroll', handleScroll, { passive: true });
-        }, 1500);
-
+        const root = document.documentElement;
+        const keyboard = () => root.setAttribute('data-keyboard', '');
+        const pointer = () => root.removeAttribute('data-keyboard');
+        window.addEventListener('keydown', keyboard, true);
+        window.addEventListener('pointerdown', pointer, true);
         return () => {
-            clearTimeout(timer);
-            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('keydown', keyboard, true);
+            window.removeEventListener('pointerdown', pointer, true);
         };
     }, []);
 
-    const scrollToSection = useCallback((href: string) => {
-        const element = document.getElementById(href.slice(1));
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
+    useEffect(() => {
+        if (!open) return;
+        function dismiss(event: Event) {
+            if (!header.current?.contains(event.target as Node)) setOpen(false);
         }
-    }, []);
+        document.addEventListener('pointerdown', dismiss);
+        document.addEventListener('focusin', dismiss);
+        return () => {
+            document.removeEventListener('pointerdown', dismiss);
+            document.removeEventListener('focusin', dismiss);
+        };
+    }, [open]);
 
     return (
-        <motion.nav
-            initial={{ y: -100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden md:block"
-        >
-            <div className="relative">
-                <motion.div
-                    className="backdrop-blur-xl bg-bg-primary/60 rounded-full px-2 py-2 flex gap-1 border border-white/10 shadow-2xl relative z-10"
-                >
-                    {navItems.map((item) => {
-                        const Icon = item.icon;
-                        const isActive = activeSection === item.href.slice(1);
-
-                        return (
-                            <button
-                                key={item.name}
-                                onClick={() => scrollToSection(item.href)}
-                                className={`relative px-5 py-2.5 rounded-full flex items-center gap-2 transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-accent-primary/50`}
-                            >
-                                {isActive && (
-                                    <motion.div
-                                        layoutId="activeSection"
-                                        className="absolute inset-0 bg-gradient-to-r from-accent-primary/10 to-accent-secondary/10 rounded-full border border-white/10 shadow-[inset_0_0_8px_rgba(255,255,255,0.05)]"
-                                        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                                    >
-                                        <div className="absolute inset-0 rounded-full bg-accent-primary/5 blur-md" />
-                                    </motion.div>
-                                )}
-
-                                <span className={`relative z-10 transition-colors duration-300 ${isActive ? 'text-white' : 'text-text-secondary group-hover:text-white'}`}>
-                                    <Icon className={`w-4 h-4 transition-transform duration-300 ${isActive ? 'scale-110' : ''}`} />
-                                </span>
-
-                                <span className={`text-sm font-medium relative z-10 transition-colors duration-300 ${isActive ? 'text-white' : 'text-text-secondary group-hover:text-white'}`}>
-                                    {item.name}
-                                </span>
-                            </button>
-                        );
-                    })}
-                </motion.div>
-
-                {/* Progress Bar */}
-                <div className="absolute -bottom-1 left-4 right-4 h-[2px] rounded-full overflow-hidden bg-white/5 backdrop-blur-sm -z-10 opacity-0 md:opacity-100 transition-opacity">
-                    <motion.div
-                        className="h-full bg-gradient-to-r from-accent-primary via-accent-secondary to-accent-primary will-change-transform"
-                        style={{ scaleX, transformOrigin: "0%" }}
-                    />
+        <header ref={header} className="masthead" onKeyDown={event => {
+            if (open && event.key === 'Escape') {
+                setOpen(false);
+                toggle.current?.focus();
+            }
+        }}>
+            <div className="container-portfolio mast-inner">
+                <a href="#home" className="monogram" aria-label="Mohammad Zaheen, home" onClick={() => setOpen(false)}>
+                    MZ<span>.</span>
+                </a>
+                <div className="nav-actions">
+                    <ThemeToggle />
+                    <a className="resume" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                        Résumé <ArrowUpRight size={17} />
+                    </a>
+                    <button ref={toggle} className="menu" aria-label="Toggle navigation" aria-controls="navigation"
+                        aria-expanded={open} onClick={() => setOpen(!open)}>
+                        {open ? <X /> : <Menu />}
+                    </button>
                 </div>
+                <nav id="navigation" aria-label="Main" className={open ? 'expanded' : ''}>
+                    {links.map(label => (
+                        <a key={label} href={'#' + label.toLowerCase()} onClick={() => setOpen(false)}>
+                            {label}
+                        </a>
+                    ))}
+                </nav>
             </div>
-        </motion.nav>
+        </header>
     );
 }

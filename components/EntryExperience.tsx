@@ -22,17 +22,24 @@ export default function EntryExperience({ onComplete }: EntryExperienceProps) {
     return (
         <AnimatePresence>
             <motion.div
-                className="fixed inset-0 z-50 flex items-center justify-center bg-bg-primary"
+                className="fixed inset-0 z-50 flex items-center justify-center"
+                style={{ background: 'var(--bg)' }}
                 initial={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
             >
                 <div className="max-w-4xl px-8 text-center">
-                    {/* Terminal-style container */}
-                    <div className="glass rounded-lg p-8 md:p-12 font-mono border border-accent-primary/30">
+                    <div
+                        className="rounded-2xl p-8 md:p-12 font-mono border"
+                        style={{
+                            background: 'var(--surface)',
+                            borderColor: 'var(--border)',
+                            boxShadow: 'var(--shadow-card)',
+                        }}
+                    >
                         {/* First line */}
-                        <div className="text-xl md:text-3xl mb-6">
-                            <span className="text-accent-primary">$ </span>
+                        <div className="text-xl md:text-3xl mb-6" style={{ color: 'var(--text)' }}>
+                            <span style={{ color: 'var(--accent)' }}>$ </span>
                             <TypeAnimation
                                 sequence={[
                                     `Hello, I'm ${personalInfo.name}.`,
@@ -41,7 +48,7 @@ export default function EntryExperience({ onComplete }: EntryExperienceProps) {
                                 ]}
                                 wrapper="span"
                                 speed={90}
-                                className="text-text-primary font-semibold"
+                                className="font-semibold"
                                 cursor={!showSecondLine}
                             />
                         </div>
@@ -54,50 +61,42 @@ export default function EntryExperience({ onComplete }: EntryExperienceProps) {
                                 transition={{ duration: 0.3 }}
                                 className="text-lg md:text-2xl mb-8"
                             >
-                                <span className="text-accent-secondary">$ </span>
+                                <span style={{ color: 'rgba(var(--accent-rgb),0.7)' }}>$ </span>
                                 <TypeAnimation
                                     sequence={[
-                                        'I design and build intelligent web experiences.',
+                                        'I build full-stack web applications and AI-driven products.',
                                         500,
-                                        () => {
-                                            // Wait then trigger unlock
-                                            setTimeout(onComplete, 400);
-                                        },
+                                        () => { setTimeout(onComplete, 400); },
                                     ]}
                                     wrapper="span"
                                     speed={90}
-                                    className="text-text-secondary"
+                                    style={{ color: 'var(--muted)' }}
                                     cursor={true}
                                 />
                             </motion.div>
                         )}
 
-                        {/* Loading indicator */}
+                        {/* Loading dots */}
                         {showSecondLine && (
                             <motion.div
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 1.5, duration: 0.4 }}
-                                className="flex items-center justify-center gap-2 text-sm text-accent-warm"
+                                className="flex items-center justify-center gap-2 text-sm"
+                                style={{ color: 'var(--accent)' }}
                             >
                                 <div className="flex gap-1">
-                                    <motion.div
-                                        className="w-2 h-2 bg-accent-warm rounded-full"
-                                        animate={{ opacity: [0.3, 1, 0.3] }}
-                                        transition={{ duration: 1.5, repeat: Infinity, delay: 0 }}
-                                    />
-                                    <motion.div
-                                        className="w-2 h-2 bg-accent-warm rounded-full"
-                                        animate={{ opacity: [0.3, 1, 0.3] }}
-                                        transition={{ duration: 1.5, repeat: Infinity, delay: 0.2 }}
-                                    />
-                                    <motion.div
-                                        className="w-2 h-2 bg-accent-warm rounded-full"
-                                        animate={{ opacity: [0.3, 1, 0.3] }}
-                                        transition={{ duration: 1.5, repeat: Infinity, delay: 0.4 }}
-                                    />
+                                    {[0, 0.2, 0.4].map((d) => (
+                                        <motion.div
+                                            key={d}
+                                            className="w-2 h-2 rounded-full"
+                                            style={{ background: 'var(--accent)' }}
+                                            animate={{ opacity: [0.3, 1, 0.3] }}
+                                            transition={{ duration: 1.5, repeat: Infinity, delay: d }}
+                                        />
+                                    ))}
                                 </div>
-                                <span>Initiating experience...</span>
+                                <span>Loading portfolio...</span>
                             </motion.div>
                         )}
                     </div>

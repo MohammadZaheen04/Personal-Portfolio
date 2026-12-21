@@ -1,11 +1,11 @@
 // lib/chatbot.ts
-// Smart lexical rule engine for the portfolio chatbot
+// Rule engine for Mohammad Zaheen's Portfolio Assistant
 
-import { personalInfo, skills, projects, currentlyExploring } from '@/data/portfolio';
+import { personalInfo, skillCategories, projects, currentlyExploring } from '@/data/portfolio';
 
 // ─── Intent Definitions ────────────────────────────────────────────────────────
 
-type Intent =
+export type Intent =
     | 'greeting'
     | 'who_are_you'
     | 'skills'
@@ -97,157 +97,73 @@ const LEXICAL_RULES: LexicalRule[] = [
     {
         intent: 'skills',
         patterns: [
-            /\b(skills?|technologies|tech|stack|what (can|do) you (know|build|use)|expertise|proficient|tools?)\b/i,
-        ],
-    },
-    {
-        intent: 'languages',
-        patterns: [
-            /\b(languages?|programming languages?|typescript|javascript|python|c\+\+|java)\b/i,
-        ],
-    },
-    {
-        intent: 'frameworks',
-        patterns: [
-            /\b(frameworks?|libraries|react|next\.?js|vue|angular|express|django)\b/i,
+            /\b(skills?|technologies|tech|stack|what (can|does) (he|zaheen|mohammad) (know|build|use)|expertise|proficient|tools?)\b/i,
         ],
     },
     {
         intent: 'frontend',
         patterns: [
-            /\b(front[- ]?end|ui|user interface|tailwind|css|html|design)\b/i,
+            /\b(frontend|front-end|react|next\.?js|tailwind|ui|ux|css|javascript|typescript)\b/i,
         ],
     },
     {
         intent: 'backend',
         patterns: [
-            /\b(back[- ]?end|server|node\.?js|api|rest|express|python|django|fastapi)\b/i,
+            /\b(backend|back-end|node|node\.?js|express|api|apis|rest|server|endpoints?)\b/i,
         ],
     },
     {
         intent: 'database',
         patterns: [
-            /\b(database|db|sql|postgres|postgresql|mongo|mongodb|supabase|redis|storage|data)\b/i,
+            /\b(database|databases|db|postgres|postgresql|mongodb|sql|nosql|supabase|prisma)\b/i,
         ],
     },
     {
         intent: 'ai',
         patterns: [
-            /\b(ai|artificial intelligence|machine learning|ml|gemini|openai|gpt|llm|generative|nlp)\b/i,
+            /\b(ai|llm|artificial intelligence|machine learning|gemini|gpt|openai|generative|prompt)\b/i,
         ],
     },
     {
         intent: 'projects',
         patterns: [
-            /\b(projects?|portfolio|work|built|created|apps?|applications?|demos?|showcase)\b/i,
-        ],
-    },
-    {
-        intent: 'specific_project',
-        patterns: [
-            /\b(expense|guru|quiz|quiznest|roadside|rescue|resume|pilot|infinity|group)\b/i,
+            /\b(projects?|portfolio|work|apps?|applications?|what has he built|what did he make)\b/i,
         ],
     },
     {
         intent: 'experience',
         patterns: [
-            /\b(experience|years?|worked|career|professional|job|role|position|history)\b/i,
+            /\b(experience|history|career|background|qualifications|seniority|track record)\b/i,
         ],
     },
     {
         intent: 'education',
         patterns: [
-            /\b(education|degree|college|university|study|studies|student|academic|school|certif)\b/i,
+            /\b(education|degree|university|college|study|school|studies|self-taught|background)\b/i,
         ],
     },
     {
         intent: 'hire',
         patterns: [
-            /\b(hire|hiring|available|work together|collaborate|opportunity|join|onboard|recruit)\b/i,
-        ],
-    },
-    {
-        intent: 'freelance',
-        patterns: [
-            /\b(freelance|freelancer|contract|gig|part.?time|remote|project basis)\b/i,
-        ],
-    },
-    {
-        intent: 'availability',
-        patterns: [
-            /\b(available|availability|when|open to|looking for|currently|status)\b/i,
-        ],
-    },
-    {
-        intent: 'location',
-        patterns: [
-            /\b(where|location|city|country|based in|timezone|live)\b/i,
-        ],
-    },
-    {
-        intent: 'pricing',
-        patterns: [
-            /\b(price|pricing|cost|rate|rates|charge|budget|estimate|how much)\b/i,
-        ],
-    },
-    {
-        intent: 'process',
-        patterns: [
-            /\b(process|workflow|steps|how do you work|approach|methodology|agile)\b/i,
-        ],
-    },
-    {
-        intent: 'strengths',
-        patterns: [
-            /\b(strengths?|best at|good at|excel at|superpower)\b/i,
-        ],
-    },
-    {
-        intent: 'weaknesses',
-        patterns: [
-            /\b(weakness(?:es)?|bad at|struggle with|fail)\b/i,
-        ],
-    },
-    {
-        intent: 'hobbies',
-        patterns: [
-            /\b(hobbies|interests|fun|outside (of|the)|free time|spare time|like to do)\b/i,
-        ],
-    },
-    {
-        intent: 'joke',
-        patterns: [
-            /\b(joke|funny|laugh|humor|tell me something funny)\b/i,
+            /\b(hire|hiring|job|contract|freelance|available|open to work|opportunities|consulting|rates)\b/i,
         ],
     },
     {
         intent: 'contact',
         patterns: [
-            /\b(contact|reach|get in touch|connect|message|drop (a|an)? (line|note|mail))\b/i,
-        ],
-    },
-    {
-        intent: 'email',
-        patterns: [
-            /\b(email|e[-]?mail|mail|inbox)\b/i,
+            /\b(contact|reach|email|touch|message|connect|call|schedule|meeting)\b/i,
         ],
     },
     {
         intent: 'github',
         patterns: [
-            /\b(github|git|repo(sitory)?|code|source)\b/i,
+            /\b(github|repo|code|open source|git)\b/i,
         ],
     },
     {
         intent: 'linkedin',
         patterns: [
             /\b(linkedin|linked in|professional network|network)\b/i,
-        ],
-    },
-    {
-        intent: 'social',
-        patterns: [
-            /\b(social|twitter|x\.com|instagram|media|profiles?|handle)\b/i,
         ],
     },
     {
@@ -265,7 +181,13 @@ const LEXICAL_RULES: LexicalRule[] = [
     {
         intent: 'tech_stack',
         patterns: [
-            /\b(tech stack|mern|full.?stack|full stack)\b/i,
+            /\b(tech stack|full.?stack|full stack)\b/i,
+        ],
+    },
+    {
+        intent: 'joke',
+        patterns: [
+            /\b(joke|funny|laugh|make me laugh)\b/i,
         ],
     },
 ];
@@ -292,11 +214,6 @@ function pickRandom<T>(arr: T[]): T {
     return arr[Math.floor(Math.random() * arr.length)];
 }
 
-const frontendSkills = skills.filter(s => s.category === 'Frontend');
-const backendSkills = skills.filter(s => s.category === 'Backend');
-const dbSkills = skills.filter(s => s.category === 'Database');
-const featuredProjects = projects.filter(p => p.featured);
-
 export function generateBotResponse(intent: Intent, userName?: string): string {
     const name = userName ? `, ${userName}` : '';
 
@@ -304,150 +221,118 @@ export function generateBotResponse(intent: Intent, userName?: string): string {
 
         case 'greeting':
             return pickRandom([
-                `Hey${name}! 👋 Great to see you here! Ask me anything — my skills, projects, how to hire me, or anything else!`,
-                `Hello${name}! 😊 I'm here to answer all your questions about Mohammad Zaheen. What would you like to know?`,
-                `Hi there${name}! ✨ What can I help you with today? Ask me about skills, projects, or more!`,
+                `Hello${name}! 👋 I'm Mohammad Zaheen's AI assistant. Ask me anything about his technical stack, production projects, architecture decisions, or availability!`,
+                `Welcome${name}! 😊 I can answer questions about Mohammad's development background, project outcomes, and how to get in touch. What would you like to explore?`,
+                `Hi${name}! 🚀 I'm here to provide verified technical details about Mohammad's work in full-stack engineering and AI integration. What can I help you find?`,
             ]);
 
         case 'who_are_you':
-            return `I'm **${personalInfo.name}** — a ${personalInfo.title}. ${personalInfo.bio} I'm currently exploring ${currentlyExploring.join(' & ')}. 🚀`;
+            return `I am the AI assistant for **${personalInfo.name}**, a ${personalInfo.title}.\n\n${personalInfo.bio}\n\nHe is currently investigating ${currentlyExploring.join(' & ')}.`;
 
         case 'skills':
-            const topSkills = skills.slice(0, 5).map(s => `${s.name} (${s.level})`).join(', ');
-            return `Here are some of my core skills 🛠️:\n\n${skills.map(s => `• **${s.name}** — ${s.level} (${s.proficiency}%)`).join('\n')}\n\nAsk me about frontend, backend, or databases specifically!`;
+            return `Mohammad's technical competencies span 6 primary categories:\n\n• **Frontend**: React, Next.js (App Router), TypeScript, Tailwind CSS\n• **Backend**: Node.js, Express, RESTful APIs, WebSockets\n• **Databases**: PostgreSQL, Supabase (RLS & Realtime), MongoDB\n• **AI Integration**: Gemini 1.5 Pro/Flash, Structured JSON extraction, PDF parsing\n• **DevOps**: Git/GitHub CI, Vercel deployments, Docker\n• **Architecture**: ATS parsing engines, geolocation dispatch algorithms\n\nAsk me about any specific layer!`;
 
         case 'frontend':
-            const fe = frontendSkills.map(s => `• **${s.name}** — ${s.description}`).join('\n');
-            return `For frontend, I specialize in:\n\n${fe}\n\nI build fast, beautiful, responsive UIs that users love! ⚡`;
+            return `For frontend engineering, Mohammad specializes in **React**, **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**. He focuses on type safety, fast Time-to-Interactive, clean component architecture, and accessible UX.`;
 
         case 'backend':
-            const be = backendSkills.map(s => `• **${s.name}** — ${s.description}`).join('\n');
-            return `On the backend, I work with:\n\n${be}\n\nI design scalable APIs and server-side logic. 🖥️`;
+            return `On the backend, Mohammad builds with **Node.js**, **Express**, and **PostgreSQL/Supabase**. His builds include real-time geolocation matching (Roadside Rescue) and serverless API endpoints with strict input validation.`;
 
         case 'database':
-            const db = dbSkills.map(s => `• **${s.name}** — ${s.description}`).join('\n');
-            return `For databases, I use:\n\n${db}\n\nI also work with Supabase for real-time and auth! 🗄️`;
+            return `Mohammad primarily architectures applications on **PostgreSQL** and **Supabase**, leveraging Row Level Security, relational modeling, and real-time event triggers. He also has working experience with **MongoDB** and **Prisma ORM**.`;
 
         case 'ai':
-            return `I'm currently exploring **Generative AI** and have already shipped AI-powered products! 🤖\n\n• Used **Gemini API** in Expense Guru for auto-categorization\n• Built **QuizNest** — converts notes to AI-generated quizzes\n• Exploring LLM integrations and prompt engineering`;
+            return `Mohammad implements practical generative AI integrations:\n\n• **QuizNest**: Multi-page PDF ingestion pipeline using Gemini API with structured JSON schemas for automated exam generation.\n• **Expense Guru**: Automated transaction categorization with Gemini 1.5 Pro and rule fallbacks.\n• **Prompt Engineering**: Schema-enforced outputs and few-shot formatting for consistent data extraction.`;
 
         case 'tech_stack':
-            return `My full-stack is:\n\n⚡ **Frontend**: React, Next.js, Tailwind CSS, TypeScript\n🖥️ **Backend**: Node.js, REST APIs\n🗄️ **Database**: PostgreSQL, MongoDB, Supabase\n🚢 **DevOps**: Docker, Vercel\n🤖 **AI**: Gemini API`;
+            return `Mohammad's primary technical stack is:\n\n⚡ **Frontend**: Next.js, React, TypeScript, Tailwind CSS\n🖥️ **Backend**: Node.js, Express, REST APIs\n🗄️ **Database**: PostgreSQL, Supabase\n🤖 **AI**: Gemini 1.5 API (Structured Output)\n🚢 **Deployment**: Vercel, Git/GitHub CI`;
 
         case 'projects':
-            const projectList = projects.map(p => `• **${p.title}** — ${p.description}`).join('\n');
-            return `Here are some of my featured projects 🚀:\n\n${projectList}\n\nYou can ask me for more details about a specific project!`;
+            return `Mohammad has shipped 5 distinct production web applications:\n\n1. **Roadside Rescue** — Real-time geolocation dispatch platform (reduced help request time by 40%)\n2. **QuizNest** — Generative AI document-to-quiz assessment tool (<5s generation)\n3. **Expense Guru** — Automated expense categorization system\n4. **ResumePilot** — ATS compliance resume builder\n5. **Infinity Group** — Commercial construction showcase with custom CMS\n\nYou can ask for detailed engineering breakdowns on any of them!`;
 
-        case 'specific_project':
-            // Instead of dumping all, encourage them to ask about a single one, or show a random detail
+        case 'specific_project': {
             const p = pickRandom(projects);
-            return `One of my favorites is **${p.title}** 🔗\n\n**Problem**: ${p.problem}\n**Solution**: ${p.solution}\n**Tech Stack**: ${p.technologies.join(', ')}\n\n_${p.impact}_\n\nIf you want to know about another project, just mention its name!`;
+            return `Here is a breakdown of **${p.title}**:\n\n**Problem**: ${p.problem}\n**Engineering Approach**: ${p.solution}\n**Tech Stack**: ${p.technologies.join(', ')}\n**Outcome**: ${p.impact}`;
+        }
 
         case 'experience':
-            return `I'm a passionate Full Stack Developer with experience building end-to-end web applications. I've shipped **5+ production apps** across expense tracking, education, emergency services, and more. Each project tackles real-world problems with scalable, AI-powered solutions. 💼`;
+            return `Mohammad is an experienced Full-Stack Engineer who builds and ships end-to-end production systems. His portfolio includes complex event-driven applications (live emergency dispatch tracking), document-parsing AI engines, and enterprise web solutions.`;
 
         case 'education':
-            return `I'm a self-driven developer who has built real-world products rather than just studying theory. I've honed my skills through hands-on projects, building with modern stacks like Next.js, Node.js, PostgreSQL, and AI APIs. 🎓`;
+            return `Mohammad is a self-driven software engineer with a track record of shipping production web applications. He emphasizes disciplined code architecture, clean documentation, and hands-on systems implementation over passive theory.`;
 
         case 'hire':
-            return `I'm **open to opportunities**! 🌟 Whether it's a full-time role, freelance project, or collaboration — let's talk!\n\nBest way to reach me:\n📧 ${personalInfo.email}\n💼 ${personalInfo.social.linkedin}`;
-
         case 'freelance':
-            return `Yes, I do **freelance projects**! 🤝 I've built production-ready apps for clients like **Infinity Group** (with full backend and CMS). If you have a project in mind, drop me an email at **${personalInfo.email}** and let's discuss!`;
-
         case 'availability':
-            return `I'm currently **available for freelance work and full-time opportunities**! 🟢 I can start on new projects right away. Reach out at ${personalInfo.email} and I'll reply within 24 hours!`;
+            return `Mohammad is **available** for select full-stack engineering roles, technical contract work, and AI product architecture.\n\nYou can reach him directly at **${personalInfo.email}** or connect on LinkedIn at **${personalInfo.social.linkedin}**.`;
 
         case 'contact':
-            return `You can reach me through:\n\n📧 **Email**: ${personalInfo.email}\n💼 **LinkedIn**: ${personalInfo.social.linkedin}\n🐙 **GitHub**: ${personalInfo.social.github}\n🐦 **Twitter**: ${personalInfo.social.twitter}\n\nI typically reply within 24 hours! ⚡`;
-
         case 'email':
-            return `My email address is 📧 **${personalInfo.email}**. Feel free to drop me a message and I'll reply within 24 hours!`;
+            return `You can contact Mohammad directly via email at **${personalInfo.email}** or via LinkedIn (**${personalInfo.social.linkedin}**). He typically responds within 24 hours.`;
 
         case 'github':
-            return `Check out my GitHub 🐙: **${personalInfo.social.github}**\n\nYou'll find all my open-source projects, contributions, and code samples there!`;
+            return `You can explore Mohammad's open-source repositories and code at **${personalInfo.social.github}**.`;
 
         case 'linkedin':
-            return `Connect with me on LinkedIn 💼: **${personalInfo.social.linkedin}**\n\nLet's grow our professional network!`;
-
-        case 'social':
-            return `Here are all my social profiles 🌐:\n\n🐙 **GitHub**: ${personalInfo.social.github}\n💼 **LinkedIn**: ${personalInfo.social.linkedin}\n🐦 **Twitter**: ${personalInfo.social.twitter}`;
+            return `Mohammad's LinkedIn profile is located at **${personalInfo.social.linkedin}**.`;
 
         case 'resume':
-            return `You can download my **Resume/CV** right here on the page! 📄 Click the **"Download Resume"** button on the right side, or visit my LinkedIn for the latest version.`;
+            return `You can download Mohammad's resume directly using the download link in the contact card on this page, or view his experience on LinkedIn.`;
 
         case 'learning':
-            return `I'm currently exploring ✨:\n\n🤖 **${currentlyExploring[0]}** — Working with LLMs, Gemini API, and AI-powered products\n🔌 **${currentlyExploring[1]}** — Real-time communication for live apps\n\nAlways excited to add new tools to my arsenal!`;
+            return `Mohammad is currently investigating:\n\n• **${currentlyExploring[0]}** — Vector embeddings and retrieval-augmented workflows with pgvector\n• **${currentlyExploring[1]}** — Local LLM inference and edge runtime performance`;
 
         case 'thanks':
             return pickRandom([
-                `You're welcome${name}! 😊 Feel free to ask anything else!`,
-                `Happy to help${name}! ✨ Is there anything else you'd like to know?`,
-                `Anytime${name}! 🚀 Got more questions? Fire away!`,
+                `You're welcome${name}! Let me know if you need any other technical details about Mohammad's work.`,
+                `Glad to help${name}! Feel free to ask about any specific project or stack choice.`,
             ]);
 
         case 'small_talk':
-            return pickRandom([
-                `I'm doing great, thanks for asking! 😊 Ready to answer more questions about Mohammad Zaheen.`,
-                `I'm operating at 100% capacity and feeling excellent! 🤖 What's on your mind?`,
-                `All silicon and circuits are functioning perfectly! I'm here to help you get to know Mohammad better.`,
-            ]);
+            return `I'm operating smoothly! Ready to share any details you need about Mohammad's projects, architecture decisions, or background.`;
 
         case 'compliment':
-            return pickRandom([
-                `Thank you so much! That means a lot. 💙 If you like what you see, we should definitely chat about working together!`,
-                `I appreciate the kind words! ✨ Mohammad worked hard on this portfolio.`,
-                `You're too kind! 😊 I'm blushing (if code could blush).`,
-            ]);
+            return `Thank you${name}! Mohammad focused heavily on delivering clean craft, verifiable data, and disciplined design on this site.`;
 
         case 'location':
-            return `I'm based remotely and am comfortable working across various time zones to ensure seamless collaboration! 🌍 I primarily communicate via Email, Slack/Discord, or video calls.`;
+            return `Mohammad works remotely and collaborates effectively across international time zones via GitHub, Slack, and video syncs.`;
 
         case 'languages':
-            return `I primarily code in **TypeScript** and **JavaScript** for both frontend and backend development. 📝 I'm also familiar with languages like Python and C++ for specific use-cases and algorithms.`;
+            return `Mohammad primarily writes in **TypeScript** and **JavaScript** across both client and server layers, with Python for AI workflows and data scripts.`;
 
         case 'frameworks':
-            return `My go-to frameworks are **Next.js** and **React** for building blazing fast user interfaces, and **Node.js / Express** for robust backend APIs. ⚛️ I also heavily use **Tailwind CSS** for styling!`;
+            return `Mohammad's primary frameworks are **Next.js** (App Router) and **React** for user interfaces, **Tailwind CSS** for styling tokens, and **Node.js/Express** for backend services.`;
 
         case 'pricing':
-            return `My rates vary depending on the scope, complexity, and timeline of the project. 💰\n\nThe best way to get an accurate estimate is to email me at **${personalInfo.email}** with some details about your project, and we can discuss from there!`;
+            return `Contract rates and project scope estimates are determined by requirements and timeline. Feel free to contact Mohammad at **${personalInfo.email}** with project specifications.`;
 
         case 'process':
-            return `My standard workflow for projects goes like this 🛠️:\n\n1️⃣ **Discovery**: Understanding your requirements and goals\n2️⃣ **Design & Architecture**: Planning the database schema, UI/UX, and tech stack\n3️⃣ **Development**: Iterative coding with regular updates\n4️⃣ **Testing & Polish**: Ensuring responsiveness, SEO, and squash bugs\n5️⃣ **Deployment & Handoff**: Launching the app smoothly!`;
+            return `Mohammad's engineering process emphasizes:\n\n1. **Specification & Schema Design**: Modeling relational tables, endpoints, and validation boundaries upfront\n2. **Component Architecture**: Building type-safe, reusable UI modules\n3. **Integration**: Wiring APIs, database queries, and LLM schemas with error handling\n4. **Audit & Optimization**: Performance profiling with Lighthouse, accessibility compliance, and mobile responsive tuning`;
 
         case 'strengths':
-            return `I'd say my core strengths are:\n\n🔥 **Full-Stack Proficiency**: Getting both Next.js UIs and PostgreSQL databases to sing.\n⚡ **Fast Execution**: I build systems meant to ship quickly without sacrificing architecture.\n🤖 **AI Integrations**: I'm great at wiring up Gemini/OpenAI tools to solve real problems.`;
+            return `Mohammad's core strengths include:\n\n• **Full-Stack Execution**: Unifying React client state with scalable backend APIs and PostgreSQL\n• **Practical AI Tooling**: Structuring deterministic pipelines around non-deterministic LLMs\n• **Performance & Craft**: Building fast, accessible, responsive web products without bloat`;
 
         case 'weaknesses':
-            return `While I can handle full-stack, I'm more of an engineer than an illustrator! 🎨 I rely on strong UI design systems, component libraries, and tools like Tailwind rather than drawing custom graphics by hand.`;
+            return `Mohammad approaches software as an engineer rather than an illustrator—he relies on disciplined design systems, component tokens, and typography rather than drawing manual decorative artwork.`;
 
         case 'hobbies':
-            return `When I'm not coding, I love staying updated with the latest in technology, reading up on Generative AI, and working on side projects to learn new tools. 🎮 Continuous learning is a big part of my life!`;
+            return `Outside of coding, Mohammad follows developments in generative AI research, open-source web tooling, and systems architecture.`;
 
         case 'joke':
             return pickRandom([
                 `Why do programmers prefer dark mode?\n\nBecause light attracts bugs! 🐛`,
-                `How many programmers does it take to change a light bulb?\n\nNone. It's a hardware problem. 💡`,
-                `A SQL query goes into a bar, walks up to two tables and asks...\n\n"Can I join you?" 🍻`,
+                `A SQL query walks into a bar, strolls up to two tables and asks...\n\n"Can I join you?" 🍻`,
             ]);
 
         case 'goodbye':
-            return pickRandom([
-                `Goodbye${name}! 👋 It was great chatting with you. Hope we get to work together soon! 🚀`,
-                `Take care${name}! 😊 Feel free to come back anytime. Cheers! ✨`,
-                `See ya${name}! 🤝 Don't hesitate to reach out if you want to collaborate!`,
-            ]);
+            return `Thank you for visiting${name}! Feel free to reach out to Mohammad directly if you have any opportunities or questions.`;
 
         case 'help':
-            return `Here's what you can ask me about 💡:\n\n🛠️ **Skills** — "What skills do you have?"\n🚀 **Projects** — "Show me your projects"\n💼 **Hiring** — "Are you available for hire?"\n🤖 **AI** — "Tell me about your AI experience"\n📧 **Contact** — "How can I contact you?"\n📄 **Resume** — "Download your CV"\n🌐 **Social** — "GitHub or LinkedIn?"\n\nJust ask naturally — I'll understand! 😊`;
+            return `You can ask me about:\n\n• **Skills**: "What is Mohammad's tech stack?"\n• **Projects**: "Tell me about Roadside Rescue or QuizNest"\n• **AI**: "How does Mohammad use AI in his apps?"\n• **Availability**: "Is Mohammad available for hire?"\n• **Contact**: "How can I email Mohammad?"`;
 
         case 'unknown':
         default:
-            return pickRandom([
-                `Hmm, I'm not sure I caught that${name}. 🤔 Try asking something like:\n• "What are your main skills?"\n• "Show me the projects you've built"\n• "Are you available for work?"`,
-                `I didn't quite get that${name}. 😅 You can ask me about Mohammad's **tech stack**, his **work process**, or even ask me to **tell a joke**!`,
-                `That's an interesting question, but I'm not sure I have the exact answer for it${name}. 🤷 Some good things to ask are about **experience**, **location**, or **how to contact**!`,
-            ]);
+            return `I didn't quite catch that${name}. You can ask about Mohammad's **tech stack**, **featured projects**, **AI integrations**, or **availability**.`;
     }
 }
 
@@ -455,28 +340,27 @@ export function generateBotResponse(intent: Intent, userName?: string): string {
 
 export function handleChatMessage(input: string, userName?: string): string {
     const trimmed = input.trim();
-
-    // Project specific matching (override standard intents if a specific project name is mentioned)
     const lowerInput = trimmed.toLowerCase();
+
     if (lowerInput.includes('expense guru')) {
         const p = projects.find(proj => proj.title === 'Expense Guru');
-        return p ? `Ah, **Expense Guru**! 📊\n\n${p.description}\n\n**Tech**: ${p.technologies.join(', ')}\n**Impact**: ${p.impact}` : generateBotResponse('unknown', userName);
+        return p ? `**Expense Guru** 📊\n\n${p.description}\n\n**Tech**: ${p.technologies.join(', ')}\n**Outcome**: ${p.impact}` : generateBotResponse('unknown', userName);
     }
     if (lowerInput.includes('quiznest') || lowerInput.includes('quiz nest')) {
         const p = projects.find(proj => proj.title === 'QuizNest');
-        return p ? `**QuizNest** is super cool! 📝\n\n${p.description}\n\n**Tech**: ${p.technologies.join(', ')}\n**Impact**: ${p.impact}` : generateBotResponse('unknown', userName);
+        return p ? `**QuizNest** 📝\n\n${p.description}\n\n**Tech**: ${p.technologies.join(', ')}\n**Outcome**: ${p.impact}` : generateBotResponse('unknown', userName);
     }
     if (lowerInput.includes('roadside rescue')) {
         const p = projects.find(proj => proj.title === 'Roadside Rescue');
-        return p ? `**Roadside Rescue** 🚗\n\n${p.description}\n\n**Tech**: ${p.technologies.join(', ')}\n**Impact**: ${p.impact}` : generateBotResponse('unknown', userName);
+        return p ? `**Roadside Rescue** 🚗\n\n${p.description}\n\n**Tech**: ${p.technologies.join(', ')}\n**Outcome**: ${p.impact}` : generateBotResponse('unknown', userName);
     }
     if (lowerInput.includes('resume pilot') || lowerInput.includes('resumepilot')) {
         const p = projects.find(proj => proj.title === 'ResumePilot');
-        return p ? `**ResumePilot** 📄\n\n${p.description}\n\n**Tech**: ${p.technologies.join(', ')}\n**Impact**: ${p.impact}` : generateBotResponse('unknown', userName);
+        return p ? `**ResumePilot** 📄\n\n${p.description}\n\n**Tech**: ${p.technologies.join(', ')}\n**Outcome**: ${p.impact}` : generateBotResponse('unknown', userName);
     }
     if (lowerInput.includes('infinity group')) {
         const p = projects.find(proj => proj.title === 'Infinity Group');
-        return p ? `**Infinity Group** 🏗️\n\n${p.description}\n\n**Tech**: ${p.technologies.join(', ')}\n**Impact**: ${p.impact}` : generateBotResponse('unknown', userName);
+        return p ? `**Infinity Group** 🏗️\n\n${p.description}\n\n**Tech**: ${p.technologies.join(', ')}\n**Outcome**: ${p.impact}` : generateBotResponse('unknown', userName);
     }
 
     const intent = classifyIntent(trimmed);

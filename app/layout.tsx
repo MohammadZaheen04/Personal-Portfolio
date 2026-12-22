@@ -7,7 +7,7 @@ import FloatingNav from '@/components/FloatingNav';
 import { personalInfo } from '@/data/portfolio';
 
 const title = `${personalInfo.name} | ${personalInfo.title}`;
-const description = 'Full stack developer in Bengaluru building learning management software at Edutainer with React and TypeScript. Projects include Curated Commerce, Veytraq, Roadside Rescue and QuizNest.';
+const description = 'Full stack developer in Bengaluru building web applications with React and TypeScript. Projects include Curated Commerce, Veytraq, Roadside Rescue and QuizNest.';
 
 export const metadata: Metadata = {
     title,

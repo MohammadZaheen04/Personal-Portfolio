@@ -12,7 +12,7 @@ export default function Home() {
             <ProjectExperience />
             <SkillsOrbit />
             <ExperienceAbout />
-            <ChatContact />
+            <ChatContact aiEnabled={Boolean(process.env.OPENAI_API_KEY?.trim())} />
             <Footer />
         </main>
     );

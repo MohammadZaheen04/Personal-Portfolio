@@ -52,7 +52,7 @@ interface LexicalRule {
 }
 
 const LEXICAL_RULES: LexicalRule[] = [
-    { intent: 'experience', patterns: [/\b(edutainer|vrif|vtu|internships?|intern|lms|scorm|experience|current role|current job|where does he work|work experience|internship experience|work history)\b/i] },
+    { intent: 'experience', patterns: [/\b(employer|company|internships?|intern|experience|current role|current job|where does he work|work experience|internship experience|work history)\b/i] },
     { intent: 'education', patterns: [/\b(education|cgpa|sgbit|college|degree|graduated?)\b/i] },
     { intent: 'location', patterns: [/\b(location|based|live|city|located)\b/i] },
     { intent: 'languages', patterns: [/\blanguages?\b/i] },
@@ -219,16 +219,20 @@ function pickRandom<T>(arr: T[]): T {
     return arr[Math.floor(Math.random() * arr.length)];
 }
 
+function describeRole(item: typeof experience[number]) {
+    return `**${item.role}** at ${item.company} in ${item.location} (${item.period})\n${item.bullets.join(' ')}`;
+}
+
 export function generateBotResponse(intent: Intent, userName?: string): string {
     const name = userName ? `, ${userName}` : '';
 
     switch (intent) {
 
         case 'greeting':
-            return `Hello${name}! Ask me about Mohammad’s work at Edutainer, his internships or his projects.`;
+            return `Hello${name}! Ask me about Mohammad’s current role, his internships or his projects.`;
 
         case 'who_are_you':
-            return `${personalInfo.name} is a ${personalInfo.title} based in ${about.location}. He has over a year of combined internship and full-time experience. He currently works as a frontend developer at Edutainer.`;
+            return `${personalInfo.name} is a ${personalInfo.title} based in ${about.location}. He has over a year of combined internship and full-time experience. He currently works at ${experience[0].company}.`;
 
         case 'skills':
         case 'tech_stack':
@@ -250,7 +254,7 @@ export function generateBotResponse(intent: Intent, userName?: string): string {
             return projects.map(project => `**${project.title}** (${project.year}) — ${project.description}`).join('\n\n');
 
         case 'experience':
-            return experience.map(item => `**${item.role}** at ${item.company} (${item.period})\n${item.bullets[0]}`).join('\n\n');
+            return experience.map(describeRole).join('\n\n');
 
         case 'education': {
             const { degree, institution, year, cgpa } = about.education;
@@ -276,7 +280,7 @@ export function generateBotResponse(intent: Intent, userName?: string): string {
             return 'Use Résumé in the navigation to open the PDF or download it from Contact.';
 
         case 'learning':
-            return 'Mohammad works on student enrollment, elective registration, SCORM courses and learning progress tracking at Edutainer.';
+            return describeRole(experience[0]);
 
         case 'thanks':
             return pickRandom([
@@ -298,7 +302,7 @@ export function generateBotResponse(intent: Intent, userName?: string): string {
 
         case 'process':
         case 'strengths':
-            return 'At Edutainer, Mohammad works with backend developers on API contracts, builds reusable React components and runs functional and regression tests.';
+            return 'Mohammad works with backend developers on API contracts, builds reusable React components and runs functional and regression tests.';
 
         case 'joke':
             return pickRandom([
@@ -311,17 +315,66 @@ export function generateBotResponse(intent: Intent, userName?: string): string {
 
         case 'help':
         default:
-            return 'Ask me about Mohammad’s work at Edutainer, his education, technical skills, projects or contact details.';
+            return 'Ask me about Mohammad’s current role, his education, technical skills, projects or contact details.';
     }
 }
 
-export function handleChatMessage(input: string, userName?: string): string {
-    const normalized = input.toLowerCase().replace(/\s+/g, '');
-    const project = [...projects, ...otherProjects].find(item =>
-        normalized.includes(item.title.toLowerCase().replace(/\s+/g, ''))
-    );
-    if (project) {
-        return `**${project.title}**\n\n${project.description} ${project.solution}\n\n**Tools** — ${project.technologies.join(', ')}`;
+const catalog = [...projects, ...otherProjects];
+
+function mentionedProjects(text: string) {
+    const normalized = text.toLowerCase().replace(/\s+/g, '');
+    return catalog.filter(project => normalized.includes(project.title.toLowerCase().replace(/\s+/g, '')));
+}
+
+export function handleChatMessage(input: string, userName?: string, previousQuestions: string[] = []): string {
+    const question = input.trim().toLowerCase();
+    let matches = mentionedProjects(question);
+    const followUp = /\b(it|its|that one|those|them|both|these|demo|source|link|stack|built with|how does that work)\b/i;
+    if (!matches.length && followUp.test(question) && !/\b(his|he|mohammad)\b/.test(question)) {
+        for (const previous of previousQuestions.slice().reverse()) {
+            matches = mentionedProjects(previous);
+            if (matches.length || classifyIntent(previous) !== 'unknown') break;
+        }
     }
-    return generateBotResponse(classifyIntent(input), userName);
+
+    if (!matches.length && /\b(projects?|apps?|uses?|using|built with)\b/.test(question)) {
+        const terms = question.replace(/\bpostgres\b/g, 'postgresql').replace(/\bai\b/g, 'gemini');
+        const technologies = catalog.flatMap(project => project.technologies);
+        const requested = technologies.filter(tech => terms.includes(tech.toLowerCase().split(' ')[0]));
+        if (requested.length) {
+            matches = catalog.filter(project => project.technologies.some(tech => requested.includes(tech)));
+        }
+    }
+
+    if (matches.length) {
+        return matches.map(project => {
+            const title = `**${project.title}**`;
+            if (/\b(github|repo|source|code)\b/.test(question)) {
+                return `${title} — ${project.githubUrl ?? 'No public repository is listed.'}`;
+            }
+            if (/\b(demo|url|link|try it)\b/.test(question)) {
+                return `${title} — ${project.demoUrl ?? 'No live demo is listed.'}`;
+            }
+            if (/\b(stack|tools|technologies|tech|built with)\b/.test(question)) {
+                return `${title} — ${project.technologies.join(', ')}`;
+            }
+            if (matches.length > 1) return `${title} — ${project.description}`;
+            if (/\b(how|implementation|architecture)\b/.test(question)) return `${title}\n${project.solution}`;
+            return `${title}\n${project.description}\n\n**Tools** — ${project.technologies.join(', ')}`;
+        }).join('\n\n');
+    }
+    if (/\b(current role|current job|current employer|where does he work)\b/.test(question)) {
+        return describeRole(experience[0]);
+    }
+    const employer = question.match(/\b(edutainer|vrif|vtu)\b/)?.[0];
+    const internship = /\b(internships?|intern)\b/.test(question);
+    if (employer || internship) {
+        const roles = experience.filter(item =>
+            (!employer || item.company.toLowerCase().includes(employer)) &&
+            (!internship || item.role.endsWith('Intern'))
+        );
+        if (roles.length) return roles.map(describeRole).join('\n\n');
+        return "I don’t have a matching role in the portfolio.";
+    }
+    return generateBotResponse(classifyIntent(question), userName);
 }

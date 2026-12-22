@@ -4,16 +4,17 @@ import '@fontsource-variable/caveat';
 import './globals.css';
 import FloatingNav from '@/components/FloatingNav';
 
+import { personalInfo } from '@/data/portfolio';
+
+const title = `${personalInfo.name} | ${personalInfo.title}`;
+const description = 'Full stack developer in Bengaluru building learning management software at Edutainer with React and TypeScript. Projects include Curated Commerce, Veytraq, Roadside Rescue and QuizNest.';
+
 export const metadata: Metadata = {
-    title: 'Mohammad Zaheen | Full-Stack & AI Product Engineer',
-    description: 'Production full-stack engineering with Next.js, Node.js, and practical LLM integration. Case studies in real-time dispatch systems, automated document assessment, and financial tracking.',
-    keywords: ['full stack developer', 'AI engineer', 'Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'LLM integration'],
-    authors: [{ name: 'Mohammad Zaheen' }],
-    openGraph: {
-        title: 'Mohammad Zaheen | Full-Stack & AI Product Engineer',
-        description: 'Production full-stack engineering with Next.js, Node.js, and practical LLM integration. Case studies in real-time dispatch systems, automated document assessment, and financial tracking.',
-        type: 'website',
-    },
+    title,
+    description,
+    keywords: ['Full stack developer', 'Frontend developer', 'React', 'TypeScript', 'Next.js', 'Node.js', 'PostgreSQL', 'Bengaluru'],
+    authors: [{ name: personalInfo.name }],
+    openGraph: { title, description, type: 'website' },
     icons: {
         icon: '/icon.png',
         shortcut: '/favicon.ico',

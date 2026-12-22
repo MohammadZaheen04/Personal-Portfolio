@@ -1,272 +1,139 @@
-// Portfolio Data — Mohammad Zaheen
-
 export const personalInfo = {
-    name: "Mohammad Zaheen",
-    title: "Full-Stack Developer",
-    tagline: "At Edutainer, I build web apps and integrate AI into tools for creating content.",
-    bio: "Full-stack developer working with React, Next.js, Node.js, PostgreSQL and AI. I like taking products from an idea to a deployed application.",
+    name: "Mohammad Zaheen Dhamnekar",
+    title: "Full Stack Developer",
+    tagline: "At Edutainer, I build the tools students use to enroll in courses, choose electives and track their progress.",
+    bio: "I’m a full stack developer based in Bengaluru. I started out building registration tools for students in Belagavi. Today, I work on the learning platform at Edutainer, where I joined as an intern and became a full-time frontend developer.",
     email: "mdzaheenattari@gmail.com",
     social: {
         github: "https://github.com/MohammadZaheen04",
-        linkedin: "https://linkedin.com/in/Mohammad-Zaheen",
-        twitter: "https://twitter.com/Mohammad-Zaheen",
+        linkedin: "https://linkedin.com/in/Mohammad-zaheen",
     },
     imagePath: "/my_photo.jpg",
-    techPills: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "AI"],
 };
 
-// ─── About ────────────────────────────────────────────────────────────────────
 export const about = {
-    bio: "I studied computer science at SGBIT. Over the past year, I’ve built and shipped web apps during internships and at Edutainer. My work spans database design, APIs and the interfaces people use.",
     education: {
-        degree: "B.E. Computer Science",
-        institution: "SGBIT",
-        year: "2026",
-        cgpa: "8.06",
+        degree: "Bachelor of Engineering in Computer Science and Engineering",
+        institution: "S.G. Balekundri Institute of Technology, Belagavi",
+        year: "2022–2026",
+        cgpa: "8.06/10",
     },
-    location: "Bengaluru",
+    location: "Bengaluru, Karnataka",
 };
 
-// ─── Experience ───────────────────────────────────────────────────────────────
-export interface ExperienceItem {
-    role: string;
-    company: string;
-    location: string;
-    period: string;
-    bullets: string[];
-    type: 'full-time' | 'internship';
-}
-
-export const experience: ExperienceItem[] = [
+export const experience = [
     {
-        role: "Full-Stack Developer",
+        role: "Frontend Developer",
         company: "Edutainer",
         location: "Bengaluru",
-        period: "2026 — Present",
-        type: "full-time",
+        period: "Jun 2026 – Present",
         bullets: [
-            "Building and maintaining full-stack web features using React, Next.js and Node.js",
-            "Integrating AI APIs into product workflows for content generation and automation",
-            "Shipping end-to-end features from database schema to deployed UI",
+            "Edutainer’s learning platform runs on React, TypeScript and Vite.",
+            "I build reusable components for enrollment and elective registration, integrate SCORM courses and work with backend developers on REST API contracts and eligibility checks.",
+            "I fix video playback and progress synchronization issues and run functional and regression tests.",
+        ],
+    },
+    {
+        role: "Full Stack Developer Intern",
+        company: "Edutainer",
+        location: "Bengaluru",
+        period: "Jan 2026 – Jun 2026",
+        bullets: [
+            "Built responsive interfaces, connected reusable components to APIs and tested new features.",
+        ],
+    },
+    {
+        role: "Full Stack Developer Intern",
+        company: "Visvesvaraya Research and Innovation Foundation (VRIF), VTU",
+        location: "Belagavi",
+        period: "Aug 2025 – Dec 2025",
+        bullets: [
+            "Built web apps for student registration, internship management and an MSME hackathon using REST APIs and databases.",
         ],
     },
 ];
 
-// ─── Skills ───────────────────────────────────────────────────────────────────
 export const skillGroups = [
-    {
-        label: "Frontend",
-        skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-    },
-    {
-        label: "Backend",
-        skills: ["Node.js", "Express", "REST APIs", "WebSockets"],
-    },
-    {
-        label: "Database",
-        skills: ["PostgreSQL", "Supabase", "MySQL", "Prisma"],
-    },
-    {
-        label: "AI",
-        skills: ["Gemini API", "LLM APIs", "Prompt engineering", "AI categorization"],
-    },
-    {
-        label: "Tools",
-        skills: ["Git", "Docker", "Vercel", "Performance auditing"],
-    },
+    { label: "Languages", skills: ["JavaScript (ES6+)", "TypeScript", "PHP", "SQL"] },
+    { label: "Frontend", skills: ["React.js", "React Hooks", "Next.js", "Vite", "HTML5", "CSS3", "Tailwind CSS", "Axios"] },
+    { label: "Backend", skills: ["Node.js", "Express.js", "REST APIs", "JWT", "Prisma ORM", "Zod", "bcryptjs", "Socket.io"] },
+    { label: "Databases & platforms", skills: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"] },
+    { label: "Tools & deployment", skills: ["Git", "GitHub", "Jira", "VS Code", "Vercel", "Render", "Railway"] },
+    { label: "Practices", skills: ["Agile", "Scrum", "SDLC", "Debugging", "Functional testing", "Regression testing"] },
 ];
 
-// ─── Legacy skill categories (kept for backward compat if needed) ─────────────
-export interface SkillItem {
-    name: string;
-    level: 'Advanced' | 'Intermediate' | 'Learning';
-    evidence: string;
-    projects?: string[];
-}
-
-export interface SkillCategory {
-    name: string;
-    description: string;
-    skills: SkillItem[];
-}
-
-export const skillCategories: SkillCategory[] = [
-    {
-        name: "Frontend Engineering",
-        description: "Accessible, responsive web applications built for speed and type-safety",
-        skills: [
-            { name: "React", level: "Advanced", evidence: "Core UI library for 5 production web apps", projects: ["Expense Guru", "QuizNest", "ResumePilot"] },
-            { name: "Next.js (App Router)", level: "Advanced", evidence: "Server Components, API routes, and SSR pipelines", projects: ["Expense Guru", "QuizNest", "Roadside Rescue"] },
-            { name: "TypeScript", level: "Intermediate", evidence: "Strict typing across client and server boundaries", projects: ["QuizNest", "Expense Guru"] },
-            { name: "Tailwind CSS", level: "Advanced", evidence: "Custom design systems and zero-runtime CSS tokens", projects: ["All Projects"] },
-        ],
-    },
-    {
-        name: "Backend & APIs",
-        description: "Structured REST endpoints, real-time messaging, and server logic",
-        skills: [
-            { name: "Node.js & Express", level: "Intermediate", evidence: "Backend microservices and custom route handlers", projects: ["Roadside Rescue", "QuizNest"] },
-            { name: "RESTful API Design", level: "Advanced", evidence: "Clean contract design, rate-limiting, and error schemas", projects: ["Expense Guru", "Roadside Rescue"] },
-            { name: "WebSockets & Realtime", level: "Intermediate", evidence: "Bi-directional event channels for dispatch tracking", projects: ["Roadside Rescue"] },
-            { name: "Authentication", level: "Intermediate", evidence: "OAuth flows, JWT tokens, and Supabase Auth", projects: ["Expense Guru", "QuizNest"] },
-        ],
-    },
-    {
-        name: "Database & Storage",
-        description: "Relational schema modeling, index optimization, and persistence",
-        skills: [
-            { name: "PostgreSQL", level: "Intermediate", evidence: "Relational modeling, indexing, and complex queries", projects: ["Expense Guru", "QuizNest", "Roadside Rescue"] },
-            { name: "Supabase", level: "Advanced", evidence: "Row Level Security, Postgres functions, and real-time triggers", projects: ["Roadside Rescue", "ResumePilot"] },
-            { name: "MongoDB", level: "Intermediate", evidence: "Document storage and aggregation pipelines", projects: ["MERN Architecture"] },
-            { name: "Prisma ORM", level: "Intermediate", evidence: "Type-safe database migrations and client generation", projects: ["Internal Services"] },
-        ],
-    },
-    {
-        name: "AI & LLM Integration",
-        description: "Practical generative model pipelines and structured data extraction",
-        skills: [
-            { name: "Gemini 1.5 Pro / Flash", level: "Advanced", evidence: "Structured JSON schema output and multimodal prompts", projects: ["Expense Guru", "QuizNest"] },
-            { name: "Document Parsing (PDF/OCR)", level: "Intermediate", evidence: "Chunking and extracting structured quiz questions from PDFs", projects: ["QuizNest"] },
-            { name: "Prompt Engineering", level: "Advanced", evidence: "Zero-shot and few-shot formatting for consistent evaluation", projects: ["Expense Guru", "ResumePilot"] },
-            { name: "AI Categorization", level: "Advanced", evidence: "Deterministic rule-hybrid matching for expense items", projects: ["Expense Guru"] },
-        ],
-    },
-    {
-        name: "DevOps & Cloud",
-        description: "Modern deployment pipelines, containerization, and monitoring",
-        skills: [
-            { name: "Git & GitHub CI", level: "Advanced", evidence: "Branch protection, automated linting, and semantic versioning", projects: ["All Repositories"] },
-            { name: "Vercel Deployment", level: "Advanced", evidence: "Edge networks, preview deployments, and analytics", projects: ["Expense Guru", "QuizNest", "Roadside Rescue"] },
-            { name: "Docker", level: "Learning", evidence: "Local development containerization and Dockerfile setup", projects: ["Microservice Builds"] },
-            { name: "Performance Auditing", level: "Intermediate", evidence: "Lighthouse mobile optimization and Web Vitals analysis", projects: ["Portfolio", "Infinity Group"] },
-        ],
-    },
-    {
-        name: "Architecture & Systems",
-        description: "End-to-end product design, state management, and UX architecture",
-        skills: [
-            { name: "State Management", level: "Advanced", evidence: "React hooks, URL state sync, and contextual stores", projects: ["ResumePilot", "QuizNest"] },
-            { name: "ATS Parsing Engines", level: "Intermediate", evidence: "Keyword density analysis and template compliance", projects: ["ResumePilot"] },
-            { name: "Geo-Location Dispatch", level: "Intermediate", evidence: "Haversine distance algorithms and live coordinate updates", projects: ["Roadside Rescue"] },
-            { name: "PHP / Legacy Modernization", level: "Intermediate", evidence: "Custom CMS maintenance and secure database integration", projects: ["Infinity Group"] },
-        ],
-    },
-];
-
-export const currentlyExploring = ["Vector Embeddings (pgvector)", "Local LLM Inference"];
-
-// ─── Projects ─────────────────────────────────────────────────────────────────
 export interface Project {
     id: number;
     title: string;
-    tagline: string;
+    year?: number;
     description: string;
     problem: string;
     solution: string;
-    // Honest impact — no unverifiable metrics
-    impact: string;
-    impactMetric: string;
-    impactLabel: string;
     technologies: string[];
     demoUrl?: string;
     demoLabel?: string;
     githubUrl?: string;
     imageUrl: string;
-    featured: boolean; // replaces isCaseStudy
-    isCaseStudy: boolean;
-    category: string;
-    // Architecture summary for case studies
-    architecture?: string[];
 }
 
 export const projects: Project[] = [
     {
+        id: 6,
+        title: "Curated Commerce",
+        year: 2026,
+        description: "A storefront where shoppers can browse a curated selection of products.",
+        problem: "The storefront needs to load product data and handle account access securely.",
+        solution: "I built the storefront with React 19, Vite and Axios and deployed it on Vercel. The Express API validates requests with Zod, hashes passwords with bcryptjs and uses JWTs for authentication. Prisma connects the API to PostgreSQL.",
+        technologies: ["React 19", "Vite", "Axios", "Express.js", "PostgreSQL", "Prisma"],
+        githubUrl: `${personalInfo.social.github}/curated-commerce`,
+        demoUrl: "https://curated-commerce-ruddy.vercel.app",
+        imageUrl: "/projects/curated-commerce.png",
+    },
+    {
+        id: 7,
+        title: "Veytraq",
+        imageUrl: "/projects/veytraq.png",
+        year: 2026,
+        description: "Teams manage projects and tasks on shared Kanban boards. Each workspace has its own members and permissions.",
+        problem: "Teammates need to see task changes as they happen while keeping each workspace’s projects separate.",
+        solution: "I implemented role-based access for each workspace and used Socket.io for live updates. The Node.js backend uses PostgreSQL, Prisma and Redis.",
+        technologies: ["React", "TypeScript", "Node.js", "PostgreSQL", "Prisma", "Redis", "Socket.io"],
+    },
+    {
         id: 1,
         title: "Roadside Rescue",
-        tagline: "Real-time mechanic dispatch platform",
-        description: "Drivers can find a nearby mechanic or tow truck and follow their location on a live map.",
-        problem: "Drivers experiencing breakdowns faced long delays due to manual phone dispatch and poor location coordination between drivers and mechanics.",
-        solution: "Built a geolocation dispatch pipeline with real-time coordinate streaming, automated distance matching using Haversine algorithm, and live driver-to-provider status updates over WebSockets.",
-        impact: "Live customer & mechanic tracking with Socket.IO",
-        impactMetric: "Real-time",
-        impactLabel: "Customer & mechanic tracking",
-        technologies: ["Next.js", "Supabase Realtime", "Leaflet Maps", "Node.js", "PostgreSQL", "WebSockets"],
+        year: 2026,
+        description: "Drivers can find a nearby mechanic, track the service in real time and pay through Razorpay.",
+        problem: "A stranded driver needs to find nearby help and follow the service request through to payment.",
+        solution: "I used Leaflet for the map, Supabase for service data and Socket.io for live updates. I added one-time password verification and integrated Razorpay for payments.",
+        technologies: ["Next.js", "TypeScript", "Supabase", "Leaflet", "Socket.io", "Razorpay"],
         demoUrl: "https://roadside-rescue.vercel.app",
         githubUrl: `${personalInfo.social.github}/roadside_rescue`,
         imageUrl: "/projects/roadside-rescue.png",
-        featured: true,
-        isCaseStudy: true,
-        category: "Real-time Systems",
-        architecture: ["Next.js", "Supabase Realtime", "PostgreSQL", "WebSockets", "Leaflet Maps"],
     },
     {
         id: 2,
         title: "QuizNest",
-        tagline: "AI-powered document-to-quiz generation",
-        description: "Students upload notes or a PDF and get a multiple-choice practice test that grades itself.",
-        problem: "Educators and self-directed students spend hours manually writing test questions from study material.",
-        solution: "Built a document parsing pipeline with Gemini API and structured JSON schemas to extract key concepts and generate multiple-choice tests from raw PDF uploads.",
-        impact: "AI-generated quizzes from PDFs",
-        impactMetric: "AI-generated",
-        impactLabel: "Quizzes from PDFs",
-        technologies: ["Next.js", "Gemini 1.5 API", "PDF.js", "Tailwind CSS", "Supabase"],
+        year: 2025,
+        description: "Students can turn notes, PDFs or a topic into a multiple-choice quiz and get feedback on their answers.",
+        problem: "Writing and grading practice questions by hand takes time away from studying.",
+        solution: "I connected Next.js to the Gemini API to generate questions from study material. The app uses Supabase and PostgreSQL and evaluates answers automatically.",
+        technologies: ["Next.js", "Supabase", "PostgreSQL", "Gemini API"],
         demoUrl: "https://ai-quiz-maker-sigma.vercel.app",
         imageUrl: "/projects/quiznest.png",
-        featured: true,
-        isCaseStudy: true,
-        category: "AI Education Tool",
-        architecture: ["Next.js", "Gemini API", "PDF.js", "Supabase", "PostgreSQL"],
     },
+];
+
+export const otherProjects: Project[] = [
     {
         id: 3,
         title: "Expense Guru",
-        tagline: "AI-powered transaction categorization",
         description: "Expense Guru sorts transactions into spending categories and estimates how much you’ll save each month.",
         problem: "Manual expense logging suffers from high user dropout because entering and tagging receipts manually is friction-heavy.",
         solution: "Integrated Gemini 1.5 with deterministic financial rule fallbacks to categorize unstructured expense memos into standard ledger categories with zero manual tagging.",
-        impact: "AI-powered transaction categorization",
-        impactMetric: "Zero",
-        impactLabel: "Manual tagging required",
         technologies: ["Next.js", "Gemini 1.5 Pro", "PostgreSQL", "Supabase Auth", "Chart.js"],
         demoUrl: "https://ai-spend-guru.vercel.app",
         demoLabel: "Open Expenzy",
         imageUrl: "/projects/expense-guru.png",
-        featured: true,
-        isCaseStudy: false,
-        category: "Fintech",
-        architecture: ["Next.js", "Gemini API", "PostgreSQL", "Supabase Auth", "Chart.js"],
-    },
-    {
-        id: 4,
-        title: "ResumePilot",
-        tagline: "AI-assisted resume generation",
-        description: "A résumé builder that checks for missing keywords and exports a single-column PDF.",
-        problem: "Qualified candidates frequently get rejected by automated applicant tracking filters due to non-parseable multi-column layouts.",
-        solution: "Engineered a single-column ATS parser and structured resume builder with live keyword gap analysis and direct PDF export.",
-        impact: "AI-assisted resume generation",
-        impactMetric: "ATS-safe",
-        impactLabel: "Single-column output",
-        technologies: ["React", "ATS Parser", "Tailwind CSS", "PDF Generation", "PostgreSQL"],
-        demoUrl: "https://resume-pilot-six.vercel.app",
-        imageUrl: "/projects/resumepilot.png",
-        featured: false,
-        isCaseStudy: false,
-        category: "Productivity",
-    },
-    {
-        id: 5,
-        title: "Infinity Group",
-        tagline: "Client website redesign",
-        description: "A construction portfolio that lets the field team publish completed projects themselves.",
-        problem: "The client had no digital presence for completed commercial builds, relying on static paper brochures for enterprise bids.",
-        solution: "Designed and delivered a responsive digital showcase paired with a lightweight admin CMS for field teams to publish new projects directly.",
-        impact: "Client website redesign",
-        impactMetric: "Live",
-        impactLabel: "Production client site",
-        technologies: ["PHP", "Dynamic CMS", "JavaScript", "PostgreSQL", "Responsive Web"],
-        imageUrl: "/projects/infinity-group.png",
-        featured: false,
-        isCaseStudy: false,
-        category: "Client Work",
     },
 ];

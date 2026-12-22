@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useCallback, KeyboardEvent } from 'react';
 import { personalInfo } from '@/data/portfolio';
 import {
     Send, Bot, X, MessageSquare,
-    Github, Linkedin, Twitter, Download,
+    Github, Linkedin, Download,
     Copy, Check
 } from 'lucide-react';
 import { handleChatMessage } from '@/lib/chatbot';
@@ -15,9 +15,9 @@ type ChatPhase = 'collect_name' | 'smart_chat';
 
 const SMART_SUGGESTIONS = [
     'What is his tech stack?',
-    'Show me his case studies',
-    'Tell me about Roadside Rescue',
-    'How does he use AI?',
+    'What does he do at Edutainer?',
+    'Tell me about Veytraq',
+    'Show me his projects',
     'How do I email him?',
 ];
 
@@ -328,7 +328,9 @@ function ChatPanel({ onClose }: { onClose: () => void }) {
 // ─── Main Contact Section ─────────────────────────────────────────────────────
 export default function ChatContact() {
     const [chatOpen, setChatOpen] = useState(false);
-    const [copied, setCopied] = useState(false);
+    const [copyStatus, setCopyStatus] = useState('Copy');
+    const copyTimer = useRef<ReturnType<typeof setTimeout>>();
+    useEffect(() => () => clearTimeout(copyTimer.current), []);
 
     const panel = useRef<HTMLDivElement>(null);
     const opener = useRef<HTMLButtonElement | null>(null);
@@ -354,17 +356,17 @@ export default function ChatContact() {
     const copyEmail = async () => {
         try {
             await navigator.clipboard.writeText(personalInfo.email);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
+            setCopyStatus('Copied');
         } catch {
-            // fallback
+            setCopyStatus('Copy failed');
         }
+        clearTimeout(copyTimer.current);
+        copyTimer.current = setTimeout(() => setCopyStatus('Copy'), 2200);
     };
 
     const socialLinks = [
         { name: 'GitHub', icon: Github, url: personalInfo.social.github, label: 'GitHub profile' },
         { name: 'LinkedIn', icon: Linkedin, url: personalInfo.social.linkedin, label: 'LinkedIn profile' },
-        { name: 'Twitter', icon: Twitter, url: personalInfo.social.twitter, label: 'Twitter / X profile' },
     ];
 
     return (
@@ -385,31 +387,30 @@ export default function ChatContact() {
             </div>
 
             <section id="contact" className="section-py">
-                <div className="container-portfolio">
-                    <h2 className="section-heading mb-8">Contact</h2>
-                    <div className="flex flex-wrap items-center gap-4 mb-6">
-                        <a href={`mailto:${personalInfo.email}`} className="text-xl md:text-3xl font-semibold tracking-tight">
-                            {personalInfo.email}
-                        </a>
-                        <button onClick={copyEmail} aria-label={copied ? 'Email copied' : 'Copy email address'}
-                            className="inline-flex items-center gap-2 text-sm">
-                            {copied ? <Check size={16} /> : <Copy size={16} />}
-                            <span aria-live="polite">{copied ? 'Copied!' : 'Copy'}</span>
-                        </button>
-                    </div>
-                    <div className="contact-links flex flex-wrap items-center gap-x-6 gap-y-2">
-                        {socialLinks.map(({ name, url, label, icon: Icon }) => (
-                            <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>
-                                <Icon size={16} /> {name}
+                <div className="container-portfolio contact-layout">
+                    <h2 className="section-heading">Contact</h2>
+                    <div>
+                        <div className="contact-email">
+                            <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
+                            <button onClick={copyEmail} aria-label="Copy email address">
+                                {copyStatus === 'Copied' ? <Check size={16} /> : <Copy size={16} />}
+                                <span aria-live="polite">{copyStatus}</span>
+                            </button>
+                        </div>
+                        <div className="contact-links">
+                            {socialLinks.map(({ name, url, label, icon: Icon }) => (
+                                <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                                    <Icon size={16} /> {name}
+                                </a>
+                            ))}
+                            <a href="/resume.pdf" download>
+                                <Download size={16} /> Résumé
                             </a>
-                        ))}
-                        <a href="/resume.pdf" download>
-                            <Download size={16} /> Résumé
-                        </a>
-                        <button aria-controls="chat-panel" aria-expanded={chatOpen}
-                            onClick={event => chatOpen ? closeChat() : openChat(event.currentTarget)}>
-                            <MessageSquare size={16} /> {chatOpen ? 'Close chat' : 'Ask my assistant'}
-                        </button>
+                            <button aria-controls="chat-panel" aria-expanded={chatOpen}
+                                onClick={event => chatOpen ? closeChat() : openChat(event.currentTarget)}>
+                                <MessageSquare size={16} /> {chatOpen ? 'Close chat' : 'Ask my assistant'}
+                            </button>
+                        </div>
                     </div>
                 </div>
             </section>

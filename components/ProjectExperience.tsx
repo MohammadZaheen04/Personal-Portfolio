@@ -1,15 +1,16 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { projects, Project } from '@/data/portfolio';
+import { otherProjects, projects, Project } from '@/data/portfolio';
 import Image from 'next/image';
-import { ArrowUpRight, Github, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Github, ChevronDown, Plus } from 'lucide-react';
 
 function ProjectLinks({ project }: { project: Project }) {
+    const url = project.demoUrl ?? project.imageUrl;
     const label = project.demoUrl ? project.demoLabel ?? 'Live demo' : 'View screenshot';
     return (
         <div className="project-links">
-            <a href={project.demoUrl ?? project.imageUrl} target="_blank" rel="noopener noreferrer"
+            <a href={url} target="_blank" rel="noopener noreferrer"
                 aria-label={`${label} for ${project.title}`}>
                 {label} <ArrowUpRight size={16} />
             </a>
@@ -24,36 +25,39 @@ function ProjectLinks({ project }: { project: Project }) {
 }
 
 // ─── Read more toggle ─────────────────────────────────────────────────────────
-function ReadMore({ problem, solution }: { problem: string; solution: string }) {
+function ProjectActions({ project }: { project: Project }) {
     const [open, setOpen] = useState(false);
     const detailsId = useId();
     return (
         <div className="project-details">
-            <button
-                onClick={() => setOpen(!open)}
-                className="flex items-center gap-1 text-sm font-semibold"
-                aria-controls={detailsId}
-                aria-expanded={open}
-            >
-                {open ? 'Less detail' : 'How it works'}
-                <ChevronDown size={16} />
-            </button>
+            <div className="project-actions">
+                <button
+                    onClick={() => setOpen(!open)}
+                    className="flex items-center gap-1 text-sm font-semibold"
+                    aria-controls={detailsId}
+                    aria-expanded={open}
+                >
+                    How it works
+                    <ChevronDown size={16} />
+                </button>
+                <ProjectLinks project={project} />
+            </div>
             <div id={detailsId} className="detail-body" aria-hidden={!open}>
-                <div className="overflow-hidden space-y-3">
-                    <div className="border-l-2 pl-3.5 py-0.5" style={{ borderColor: 'var(--border)' }}>
-                        <span className="text-sm font-semibold block mb-1" style={{ color: 'var(--muted)' }}>
+                <div className="overflow-hidden space-y-4">
+                    <div className="first:pt-4">
+                        <span className="text-sm font-semibold block mb-1">
                             Problem
                         </span>
                         <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-                            {problem}
+                            {project.problem}
                         </p>
                     </div>
-                    <div className="border-l-2 pl-3.5 py-0.5" style={{ borderColor: 'var(--accent)' }}>
-                        <span className="text-sm font-semibold block mb-1" style={{ color: 'var(--accent)' }}>
+                    <div className="first:pt-4">
+                        <span className="text-sm font-semibold block mb-1">
                             How I built it
                         </span>
                         <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-                            {solution}
+                            {project.solution}
                         </p>
                     </div>
                 </div>
@@ -72,7 +76,7 @@ function ProjectPreview({ project }: { project: Project }) {
                 alt={`${project.title} screenshot`}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover object-top"
+                className="object-contain bg-white"
             />
         </a>
     );
@@ -82,27 +86,36 @@ export default function ProjectExperience() {
     return (
         <section id="projects" className="section-py">
             <div className="container-portfolio">
-                <h2 className="section-heading mb-12">Projects</h2>
-                <div className="grid sm:grid-cols-2 gap-x-10 gap-y-14 md:gap-y-20">
+                <h2 className="section-heading mb-8 md:mb-12">Projects</h2>
+                <div className="project-grid">
                     {projects.map(project => (
-                        <article key={project.id} className={project.featured
-                            ? 'sm:col-span-2 grid md:grid-cols-2 items-center gap-x-10 gap-y-5'
-                            : 'space-y-5'}>
+                        <article key={project.id} className="project-entry">
                             <ProjectPreview project={project} />
-                            <div>
-                                <h3 className="text-2xl md:text-3xl font-bold tracking-tight">{project.title}</h3>
+                            <div className="project-info">
+                                <div className="flex items-baseline justify-between gap-3">
+                                    <h3 className="text-2xl md:text-3xl font-bold tracking-tight">{project.title}</h3>
+                                    <span className="project-year">{project.year}</span>
+                                </div>
                                 <p className="project-copy">{project.description}</p>
-                                {project.featured && (
-                                    <>
-                                        <p className="project-tools">{project.technologies.join(', ')}</p>
-                                        <ReadMore problem={project.problem} solution={project.solution} />
-                                    </>
-                                )}
-                                <ProjectLinks project={project} />
+                                <p className="project-tools">{project.technologies.join(', ')}</p>
+                                <ProjectActions project={project} />
                             </div>
                         </article>
                     ))}
                 </div>
+                <details className="more-projects">
+                    <summary>More projects <Plus size={20} /></summary>
+                    {otherProjects.map(project => (
+                        <article key={project.id} className="grid md:grid-cols-2 gap-6 md:gap-10 items-center mt-5">
+                            <ProjectPreview project={project} />
+                            <div>
+                                <h3 className="text-2xl font-bold">{project.title}</h3>
+                                <p className="project-copy">{project.description}</p>
+                                <ProjectActions project={project} />
+                            </div>
+                        </article>
+                    ))}
+                </details>
             </div>
         </section>
     );

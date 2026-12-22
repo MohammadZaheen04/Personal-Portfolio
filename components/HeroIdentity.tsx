@@ -11,7 +11,7 @@ export default function HeroIdentity() {
                 <p className="tagline">{personalInfo.tagline}</p>
                 <div className="hero-actions">
                     <a href="#projects" className="btn btn-primary" id="hero-cta-projects">
-                        Projects <ArrowDown size={18} />
+                        View projects <ArrowDown size={18} />
                     </a>
                     <a href={personalInfo.social.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer">
                         <Github size={22} />
@@ -25,7 +25,7 @@ export default function HeroIdentity() {
                 <div className="portrait">
                     <Image src={personalInfo.imagePath} alt={personalInfo.name} fill priority sizes="(max-width: 760px) 85vw, 420px" />
                 </div>
-                <figcaption><MapPin size={20} /> {about.location}, India</figcaption>
+                <figcaption><MapPin size={20} /> {about.location}</figcaption>
                 <i className="rays" aria-hidden="true" />
             </figure>
         </section>

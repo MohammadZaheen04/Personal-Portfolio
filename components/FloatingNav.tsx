@@ -2,15 +2,34 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { personalInfo } from '@/data/portfolio';
 import ThemeToggle from './ThemeToggle';
 
 const links = ['Projects', 'Skills', 'About', 'Contact'];
 
 export default function FloatingNav() {
     const [open, setOpen] = useState(false);
+    const [current, setCurrent] = useState('');
 
     const header = useRef<HTMLElement>(null);
     const toggle = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        const sections = links.map(label => document.getElementById(label.toLowerCase()));
+        function updateSection() {
+            const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+            const threshold = Math.min(window.innerHeight * 0.35, 240);
+            const index = sections.findIndex(section => section && section.getBoundingClientRect().top > threshold);
+            setCurrent(atEnd || index < 0 ? 'Contact' : links[index - 1] ?? '');
+        }
+        updateSection();
+        window.addEventListener('scroll', updateSection, { passive: true });
+        window.addEventListener('resize', updateSection);
+        return () => {
+            window.removeEventListener('scroll', updateSection);
+            window.removeEventListener('resize', updateSection);
+        };
+    }, []);
 
     useEffect(() => {
         const root = document.documentElement;
@@ -45,7 +64,7 @@ export default function FloatingNav() {
             }
         }}>
             <div className="container-portfolio mast-inner">
-                <a href="#home" className="monogram" aria-label="Mohammad Zaheen, home" onClick={() => setOpen(false)}>
+                <a href="#home" className="monogram" aria-label={`${personalInfo.name}, home`} onClick={() => setOpen(false)}>
                     MZ<span>.</span>
                 </a>
                 <div className="nav-actions">
@@ -60,7 +79,8 @@ export default function FloatingNav() {
                 </div>
                 <nav id="navigation" aria-label="Main" className={open ? 'expanded' : ''}>
                     {links.map(label => (
-                        <a key={label} href={'#' + label.toLowerCase()} onClick={() => setOpen(false)}>
+                        <a key={label} aria-current={current === label ? 'location' : undefined}
+                            href={'#' + label.toLowerCase()} onClick={() => setOpen(false)}>
                             {label}
                         </a>
                     ))}

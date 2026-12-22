@@ -1,8 +1,8 @@
 export const personalInfo = {
     name: "Mohammad Zaheen Dhamnekar",
     title: "Full Stack Developer",
-    tagline: "At Edutainer, I build the tools students use to enroll in courses, choose electives and track their progress.",
-    bio: "I’m a full stack developer based in Bengaluru. I started out building registration tools for students in Belagavi. Today, I work on the learning platform at Edutainer, where I joined as an intern and became a full-time frontend developer.",
+    tagline: "I build web applications with React and TypeScript, from the interface to the APIs behind it.",
+    bio: "I’m a full stack developer based in Bengaluru. I started building and deploying web applications at VRIF in Belagavi. After a second internship at Edutainer, I joined the team full-time in June 2026.",
     email: "mdzaheenattari@gmail.com",
     social: {
         github: "https://github.com/MohammadZaheen04",
@@ -23,14 +23,12 @@ export const about = {
 
 export const experience = [
     {
-        role: "Frontend Developer",
+        role: "Full Stack Developer",
         company: "Edutainer",
         location: "Bengaluru",
         period: "Jun 2026 – Present",
         bullets: [
-            "Edutainer’s learning platform runs on React, TypeScript and Vite.",
-            "I build reusable components for enrollment and elective registration, integrate SCORM courses and work with backend developers on REST API contracts and eligibility checks.",
-            "I fix video playback and progress synchronization issues and run functional and regression tests.",
+            "Build and maintain features for a learning platform, including course browsing, quizzes, notices, and SCORM content, using React, TypeScript, and REST APIs.",
         ],
     },
     {
@@ -39,16 +37,16 @@ export const experience = [
         location: "Bengaluru",
         period: "Jan 2026 – Jun 2026",
         bullets: [
-            "Built responsive interfaces, connected reusable components to APIs and tested new features.",
+            "Developed and deployed full-stack web applications, working on user interfaces, backend functionality, and API integration.",
         ],
     },
     {
         role: "Full Stack Developer Intern",
-        company: "Visvesvaraya Research and Innovation Foundation (VRIF), VTU",
+        company: "VRIF, VTU",
         location: "Belagavi",
         period: "Aug 2025 – Dec 2025",
         bullets: [
-            "Built web apps for student registration, internship management and an MSME hackathon using REST APIs and databases.",
+            "Gained hands-on experience with modern web technologies by building and deploying full-stack applications.",
         ],
     },
 ];
